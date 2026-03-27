@@ -1,0 +1,22 @@
+services:
+  storage-service:
+    build: .
+    ports:
+      - "3004:3004"
+    environment:
+      PORT: 3004
+      MAX_FILE_SIZE_MB: 5
+      UPLOAD_DIR: uploads
+      ALLOWED_TYPES: image/jpeg,image/png,image/webp,application/pdf
+    volumes:
+      - uploads-data:/app/uploads
+    networks:
+      - storage-net
+    restart: unless-stopped
+
+volumes:
+  uploads-data:
+
+networks:
+  storage-net:
+    driver: bridge
